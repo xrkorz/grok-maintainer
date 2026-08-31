@@ -1,3 +1,5 @@
+
+
 # Grok 账号批量注册工具
 
 基于 [DrissionPage](https://github.com/g1879/DrissionPage) 的 Grok (x.ai) 账号自动注册脚本，通过加载 Chrome 扩展修复 CDP `MouseEvent.screenX/screenY` 缺陷，绕过 Cloudflare Turnstile 人机验证。
@@ -66,7 +68,7 @@ Worker 需实现以下两个接口：
 | 接口 | 说明 |
 |------|------|
 | `POST /admin/new_address` | 创建临时邮箱。Body: `{enablePrefix, name, domain}`，Header: `x-admin-auth: <password>`，返回 `{address, jwt}` |
-| `GET /api/mails` | 拉取收件列表。Header: `Authorization: Bearer <jwt>`，返回 `{results: [{id, raw, ...}]}` |
+| `GET /api/mails` | 拉取收件列表。Query: `limit`、`offset`（脚本固定发送 `limit=10&offset=0`），Header: `Authorization: Bearer <jwt>`，返回 `{results: [{id, raw, ...}]}` |
 
 ### api — grok2api 推送（可选）
 
